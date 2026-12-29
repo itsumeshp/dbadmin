@@ -1,69 +1,55 @@
-# React + TypeScript + Vite
+# dbadmin
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An admin panel UI starter built with React 19 and TypeScript. It sets up the layout, routing, state and error handling, so you can start with your own screens.
 
-Currently, two official plugins are available:
+## What is included
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Collapsible sidebar layout with team switcher and user menu
+- Sign-in and forgot-password screens, with Zod validation on sign-in
+- Error pages for 401, 403, 404, 500 and 503
+- Type-safe, file-based routes with automatic code splitting
+- Shared handling for API errors, with toasts and redirects
+- Redux Toolkit store with an auth slice
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+React 19, TypeScript, Vite, TanStack Router, TanStack Query, Redux Toolkit, React Hook Form, Zod, Tailwind CSS v4 and shadcn/ui.
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Run locally
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+Requires Node.js 20.19+ or 22.12+.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/itsumeshp/dbadmin.git
+cd dbadmin
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Vite prints the local URL when it starts.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Type check and build |
+| `npm run preview` | Preview the build |
+| `npm run lint` | Run ESLint |
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project structure
+
+```text
+src/
+  app/          Redux store and typed hooks
+  components/   Layout and UI components
+  features/     Auth, dashboard and error screens
+  routes/       File-based routes
+  utils/        Error helpers
 ```
+
+## Current limits
+
+This is a UI starter, not a finished product:
+
+- The sign-in form is not connected to a backend.
+- Routes under `_authenticated` do not check for a login yet. Add a guard before using real data.
+- The dashboard is a placeholder and the sidebar uses sample data.
